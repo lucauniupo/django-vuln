@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+
+  django:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DB_NAME: appdb
+      DB_USER: user
+      DB_PASSWORD: password
+      DB_HOST: db
+    # So that starts after postgres
+    depends_on:
+      - db
+    volumes:
+      - ./flag.txt:/flag.txt:ro
